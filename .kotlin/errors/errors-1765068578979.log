@@ -1,0 +1,175 @@
+kotlin version: 2.0.21
+error message: org.jetbrains.kotlin.backend.common.BackendException: Backend Internal error: Exception during IR lowering
+File being compiled: /Users/user/AndroidStudioProjects/test_task/core/base/src/main/java/com/example/test_task/core/base/models/ApplicationVO.kt
+The root cause java.lang.RuntimeException was thrown at: org.jetbrains.kotlin.backend.jvm.codegen.FunctionCodegen.generate(FunctionCodegen.kt:47)
+	at org.jetbrains.kotlin.backend.common.CodegenUtil.reportBackendException(CodegenUtil.kt:253)
+	at org.jetbrains.kotlin.backend.common.CodegenUtil.reportBackendException$default(CodegenUtil.kt:236)
+	at org.jetbrains.kotlin.backend.common.phaser.PerformByIrFilePhase.invokeSequential(performByIrFile.kt:65)
+	at org.jetbrains.kotlin.backend.common.phaser.PerformByIrFilePhase.invoke(performByIrFile.kt:52)
+	at org.jetbrains.kotlin.backend.common.phaser.PerformByIrFilePhase.invoke(performByIrFile.kt:38)
+	at org.jetbrains.kotlin.backend.common.phaser.NamedCompilerPhase.phaseBody(CompilerPhase.kt:166)
+	at org.jetbrains.kotlin.backend.common.phaser.AbstractNamedCompilerPhase.invoke(CompilerPhase.kt:113)
+	at org.jetbrains.kotlin.backend.common.phaser.CompositePhase.invoke(PhaseBuilders.kt:27)
+	at org.jetbrains.kotlin.backend.common.phaser.CompositePhase.invoke(PhaseBuilders.kt:14)
+	at org.jetbrains.kotlin.backend.common.phaser.NamedCompilerPhase.phaseBody(CompilerPhase.kt:166)
+	at org.jetbrains.kotlin.backend.common.phaser.AbstractNamedCompilerPhase.invoke(CompilerPhase.kt:113)
+	at org.jetbrains.kotlin.backend.common.phaser.CompilerPhaseKt.invokeToplevel(CompilerPhase.kt:62)
+	at org.jetbrains.kotlin.backend.jvm.JvmIrCodegenFactory.invokeCodegen(JvmIrCodegenFactory.kt:371)
+	at org.jetbrains.kotlin.codegen.CodegenFactory.generateModule(CodegenFactory.kt:47)
+	at org.jetbrains.kotlin.backend.jvm.JvmIrCodegenFactory.generateModuleInFrontendIRMode(JvmIrCodegenFactory.kt:433)
+	at org.jetbrains.kotlin.cli.jvm.compiler.pipeline.JvmCompilerPipelineKt.generateCodeFromIr(jvmCompilerPipeline.kt:246)
+	at org.jetbrains.kotlin.cli.jvm.compiler.pipeline.JvmCompilerPipelineKt.compileModulesUsingFrontendIrAndLightTree(jvmCompilerPipeline.kt:142)
+	at org.jetbrains.kotlin.cli.jvm.K2JVMCompiler.doExecute(K2JVMCompiler.kt:148)
+	at org.jetbrains.kotlin.cli.jvm.K2JVMCompiler.doExecute(K2JVMCompiler.kt:43)
+	at org.jetbrains.kotlin.cli.common.CLICompiler.execImpl(CLICompiler.kt:103)
+	at org.jetbrains.kotlin.cli.common.CLICompiler.execImpl(CLICompiler.kt:49)
+	at org.jetbrains.kotlin.cli.common.CLITool.exec(CLITool.kt:101)
+	at org.jetbrains.kotlin.incremental.IncrementalJvmCompilerRunner.runCompiler(IncrementalJvmCompilerRunner.kt:464)
+	at org.jetbrains.kotlin.incremental.IncrementalJvmCompilerRunner.runCompiler(IncrementalJvmCompilerRunner.kt:73)
+	at org.jetbrains.kotlin.incremental.IncrementalCompilerRunner.doCompile(IncrementalCompilerRunner.kt:506)
+	at org.jetbrains.kotlin.incremental.IncrementalCompilerRunner.compileImpl(IncrementalCompilerRunner.kt:423)
+	at org.jetbrains.kotlin.incremental.IncrementalCompilerRunner.compileNonIncrementally(IncrementalCompilerRunner.kt:301)
+	at org.jetbrains.kotlin.incremental.IncrementalCompilerRunner.compile(IncrementalCompilerRunner.kt:129)
+	at org.jetbrains.kotlin.daemon.CompileServiceImplBase.execIncrementalCompiler(CompileServiceImpl.kt:675)
+	at org.jetbrains.kotlin.daemon.CompileServiceImplBase.access$execIncrementalCompiler(CompileServiceImpl.kt:92)
+	at org.jetbrains.kotlin.daemon.CompileServiceImpl.compile(CompileServiceImpl.kt:1660)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(Unknown Source)
+	at java.base/java.lang.reflect.Method.invoke(Unknown Source)
+	at java.rmi/sun.rmi.server.UnicastServerRef.dispatch(Unknown Source)
+	at java.rmi/sun.rmi.transport.Transport$1.run(Unknown Source)
+	at java.rmi/sun.rmi.transport.Transport$1.run(Unknown Source)
+	at java.base/java.security.AccessController.doPrivileged(Unknown Source)
+	at java.rmi/sun.rmi.transport.Transport.serviceCall(Unknown Source)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport.handleMessages(Unknown Source)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run0(Unknown Source)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.lambda$run$0(Unknown Source)
+	at java.base/java.security.AccessController.doPrivileged(Unknown Source)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Caused by: java.lang.RuntimeException: Exception while generating code for:
+FUN CLASS_STATIC_INITIALIZER name:<clinit> visibility:public/*package*/ modality:FINAL <> () returnType:kotlin.Unit
+  BLOCK_BODY
+    SET_FIELD 'FIELD name:CREATOR type:android.os.Parcelable.Creator<com.example.test_task.core.base.models.ApplicationVO> visibility:public [final,static] declared in com.example.test_task.core.base.models.ApplicationVO' type=kotlin.Unit origin=INITIALIZE_FIELD
+      value: BLOCK type=com.example.test_task.core.base.models.ApplicationVO.<clinit>.Creator origin=null
+        CLASS CLASS name:Creator modality:FINAL visibility:local superTypes:[android.os.Parcelable.Creator<com.example.test_task.core.base.models.ApplicationVO>]
+          $this: VALUE_PARAMETER INSTANCE_RECEIVER name:<this> type:com.example.test_task.core.base.models.ApplicationVO.<clinit>.Creator
+          CONSTRUCTOR visibility:public <> () returnType:com.example.test_task.core.base.models.ApplicationVO.<clinit>.Creator [primary]
+            BLOCK_BODY
+              DELEGATING_CONSTRUCTOR_CALL 'public constructor <init> () [primary] declared in kotlin.Any'
+          FUN name:newArray visibility:public modality:FINAL <> ($this:com.example.test_task.core.base.models.ApplicationVO.<clinit>.Creator, size:kotlin.Int) returnType:kotlin.Array<com.example.test_task.core.base.models.ApplicationVO?>
+            overridden:
+              public abstract fun newArray (size: kotlin.Int): kotlin.Array<T of android.os.Parcelable.Creator?> declared in android.os.Parcelable.Creator
+            $this: VALUE_PARAMETER INSTANCE_RECEIVER name:<this> type:com.example.test_task.core.base.models.ApplicationVO.<clinit>.Creator
+            VALUE_PARAMETER name:size index:0 type:kotlin.Int
+            EXPRESSION_BODY
+              CALL 'public final fun arrayOfNulls <T> (size: kotlin.Int): kotlin.Array<T of kotlin.arrayOfNulls?> declared in kotlin' type=kotlin.Array<com.example.test_task.core.base.models.ApplicationVO?> origin=null
+                <T>: kotlin.Array<com.example.test_task.core.base.models.ApplicationVO?>
+                size: GET_VAR 'size: kotlin.Int declared in com.example.test_task.core.base.models.ApplicationVO.<clinit>.Creator.newArray' type=kotlin.Int origin=null
+          FUN name:createFromParcel visibility:public modality:FINAL <> ($this:com.example.test_task.core.base.models.ApplicationVO.<clinit>.Creator, parcel:android.os.Parcel) returnType:com.example.test_task.core.base.models.ApplicationVO
+            overridden:
+              public abstract fun createFromParcel (source: android.os.Parcel): T of android.os.Parcelable.Creator declared in android.os.Parcelable.Creator
+            $this: VALUE_PARAMETER INSTANCE_RECEIVER name:<this> type:com.example.test_task.core.base.models.ApplicationVO.<clinit>.Creator
+            VALUE_PARAMETER name:parcel index:0 type:android.os.Parcel
+            EXPRESSION_BODY
+              CONSTRUCTOR_CALL 'public constructor <init> (name: kotlin.String, packageName: kotlin.String, version: kotlin.String, category: kotlin.String, icon: android.graphics.drawable.Drawable) [primary] declared in com.example.test_task.core.base.models.ApplicationVO' type=com.example.test_task.core.base.models.ApplicationVO origin=null
+                name: CALL 'public final fun readString (): kotlin.String declared in android.os.Parcel' type=kotlin.String origin=null
+                  $this: GET_VAR 'parcel: android.os.Parcel declared in com.example.test_task.core.base.models.ApplicationVO.<clinit>.Creator.createFromParcel' type=android.os.Parcel origin=null
+                packageName: CALL 'public final fun readString (): kotlin.String declared in android.os.Parcel' type=kotlin.String origin=null
+                  $this: GET_VAR 'parcel: android.os.Parcel declared in com.example.test_task.core.base.models.ApplicationVO.<clinit>.Creator.createFromParcel' type=android.os.Parcel origin=null
+                version: CALL 'public final fun readString (): kotlin.String declared in android.os.Parcel' type=kotlin.String origin=null
+                  $this: GET_VAR 'parcel: android.os.Parcel declared in com.example.test_task.core.base.models.ApplicationVO.<clinit>.Creator.createFromParcel' type=android.os.Parcel origin=null
+                category: CALL 'public final fun readString (): kotlin.String declared in android.os.Parcel' type=kotlin.String origin=null
+                  $this: GET_VAR 'parcel: android.os.Parcel declared in com.example.test_task.core.base.models.ApplicationVO.<clinit>.Creator.createFromParcel' type=android.os.Parcel origin=null
+          FUN BRIDGE name:newArray visibility:public modality:OPEN <> ($this:com.example.test_task.core.base.models.ApplicationVO.<clinit>.Creator, size:kotlin.Int) returnType:kotlin.Array<kotlin.Any?>
+            $this: VALUE_PARAMETER INSTANCE_RECEIVER name:<this> type:com.example.test_task.core.base.models.ApplicationVO.<clinit>.Creator
+            VALUE_PARAMETER BRIDGE name:size index:0 type:kotlin.Int
+            EXPRESSION_BODY
+              TYPE_OP type=kotlin.Array<*> origin=IMPLICIT_CAST typeOperand=kotlin.Array<*>
+                RETURN type=kotlin.Nothing from='public open fun newArray (size: kotlin.Int): kotlin.Array<kotlin.Any?> declared in com.example.test_task.core.base.models.ApplicationVO.<clinit>.Creator'
+                  CALL 'public final fun newArray (size: kotlin.Int): kotlin.Array<com.example.test_task.core.base.models.ApplicationVO?> declared in com.example.test_task.core.base.models.ApplicationVO.<clinit>.Creator' type=kotlin.Array<com.example.test_task.core.base.models.ApplicationVO?> origin=BRIDGE_DELEGATION
+                    $this: GET_VAR '<this>: com.example.test_task.core.base.models.ApplicationVO.<clinit>.Creator declared in com.example.test_task.core.base.models.ApplicationVO.<clinit>.Creator.newArray' type=com.example.test_task.core.base.models.ApplicationVO.<clinit>.Creator origin=null
+                    size: GET_VAR 'size: kotlin.Int declared in com.example.test_task.core.base.models.ApplicationVO.<clinit>.Creator.newArray' type=kotlin.Int origin=null
+          FUN BRIDGE name:createFromParcel visibility:public modality:OPEN <> ($this:com.example.test_task.core.base.models.ApplicationVO.<clinit>.Creator, source:android.os.Parcel) returnType:kotlin.Any?
+            $this: VALUE_PARAMETER INSTANCE_RECEIVER name:<this> type:com.example.test_task.core.base.models.ApplicationVO.<clinit>.Creator
+            VALUE_PARAMETER BRIDGE name:source index:0 type:android.os.Parcel
+            EXPRESSION_BODY
+              RETURN type=kotlin.Nothing from='public open fun createFromParcel (source: android.os.Parcel): kotlin.Any? declared in com.example.test_task.core.base.models.ApplicationVO.<clinit>.Creator'
+                CALL 'public final fun createFromParcel (parcel: android.os.Parcel): com.example.test_task.core.base.models.ApplicationVO declared in com.example.test_task.core.base.models.ApplicationVO.<clinit>.Creator' type=com.example.test_task.core.base.models.ApplicationVO origin=BRIDGE_DELEGATION
+                  $this: GET_VAR '<this>: com.example.test_task.core.base.models.ApplicationVO.<clinit>.Creator declared in com.example.test_task.core.base.models.ApplicationVO.<clinit>.Creator.createFromParcel' type=com.example.test_task.core.base.models.ApplicationVO.<clinit>.Creator origin=null
+                  parcel: GET_VAR 'source: android.os.Parcel declared in com.example.test_task.core.base.models.ApplicationVO.<clinit>.Creator.createFromParcel' type=android.os.Parcel origin=null
+        CONSTRUCTOR_CALL 'public constructor <init> () [primary] declared in com.example.test_task.core.base.models.ApplicationVO.<clinit>.Creator' type=com.example.test_task.core.base.models.ApplicationVO.<clinit>.Creator origin=null
+
+	at org.jetbrains.kotlin.backend.jvm.codegen.FunctionCodegen.generate(FunctionCodegen.kt:47)
+	at org.jetbrains.kotlin.backend.jvm.codegen.FunctionCodegen.generate$default(FunctionCodegen.kt:40)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ClassCodegen.generateMethodNode(ClassCodegen.kt:406)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ClassCodegen.generateMethod(ClassCodegen.kt:423)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ClassCodegen.generate(ClassCodegen.kt:172)
+	at org.jetbrains.kotlin.backend.jvm.FileCodegen.lower(JvmPhases.kt:39)
+	at org.jetbrains.kotlin.backend.common.phaser.PhaseFactoriesKt.createFilePhase$lambda$4(PhaseFactories.kt:71)
+	at org.jetbrains.kotlin.backend.common.phaser.PhaseBuildersKt$createSimpleNamedCompilerPhase$1.phaseBody(PhaseBuilders.kt:69)
+	at org.jetbrains.kotlin.backend.common.phaser.SimpleNamedCompilerPhase.phaseBody(CompilerPhase.kt:226)
+	at org.jetbrains.kotlin.backend.common.phaser.AbstractNamedCompilerPhase.invoke(CompilerPhase.kt:113)
+	at org.jetbrains.kotlin.backend.common.phaser.PerformByIrFilePhase.invokeSequential(performByIrFile.kt:62)
+	... 43 more
+Caused by: java.lang.RuntimeException: Exception while generating code for:
+FUN name:createFromParcel visibility:public modality:FINAL <> ($this:com.example.test_task.core.base.models.ApplicationVO.<clinit>.Creator, parcel:android.os.Parcel) returnType:com.example.test_task.core.base.models.ApplicationVO
+  overridden:
+    public abstract fun createFromParcel (source: android.os.Parcel): T of android.os.Parcelable.Creator declared in android.os.Parcelable.Creator
+  $this: VALUE_PARAMETER INSTANCE_RECEIVER name:<this> type:com.example.test_task.core.base.models.ApplicationVO.<clinit>.Creator
+  VALUE_PARAMETER name:parcel index:0 type:android.os.Parcel
+  EXPRESSION_BODY
+    CONSTRUCTOR_CALL 'public constructor <init> (name: kotlin.String, packageName: kotlin.String, version: kotlin.String, category: kotlin.String, icon: android.graphics.drawable.Drawable) [primary] declared in com.example.test_task.core.base.models.ApplicationVO' type=com.example.test_task.core.base.models.ApplicationVO origin=null
+      name: CALL 'public final fun readString (): kotlin.String declared in android.os.Parcel' type=kotlin.String origin=null
+        $this: GET_VAR 'parcel: android.os.Parcel declared in com.example.test_task.core.base.models.ApplicationVO.<clinit>.Creator.createFromParcel' type=android.os.Parcel origin=null
+      packageName: CALL 'public final fun readString (): kotlin.String declared in android.os.Parcel' type=kotlin.String origin=null
+        $this: GET_VAR 'parcel: android.os.Parcel declared in com.example.test_task.core.base.models.ApplicationVO.<clinit>.Creator.createFromParcel' type=android.os.Parcel origin=null
+      version: CALL 'public final fun readString (): kotlin.String declared in android.os.Parcel' type=kotlin.String origin=null
+        $this: GET_VAR 'parcel: android.os.Parcel declared in com.example.test_task.core.base.models.ApplicationVO.<clinit>.Creator.createFromParcel' type=android.os.Parcel origin=null
+      category: CALL 'public final fun readString (): kotlin.String declared in android.os.Parcel' type=kotlin.String origin=null
+        $this: GET_VAR 'parcel: android.os.Parcel declared in com.example.test_task.core.base.models.ApplicationVO.<clinit>.Creator.createFromParcel' type=android.os.Parcel origin=null
+
+	at org.jetbrains.kotlin.backend.jvm.codegen.FunctionCodegen.generate(FunctionCodegen.kt:47)
+	at org.jetbrains.kotlin.backend.jvm.codegen.FunctionCodegen.generate$default(FunctionCodegen.kt:40)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ClassCodegen.generateMethodNode(ClassCodegen.kt:406)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ClassCodegen.generateMethod(ClassCodegen.kt:423)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ClassCodegen.generate(ClassCodegen.kt:168)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.visitClass(ExpressionCodegen.kt:1000)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.visitClass(ExpressionCodegen.kt:138)
+	at org.jetbrains.kotlin.ir.declarations.IrClass.accept(IrClass.kt:72)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.visitStatementContainer(ExpressionCodegen.kt:579)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.visitContainerExpression(ExpressionCodegen.kt:593)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.visitContainerExpression(ExpressionCodegen.kt:138)
+	at org.jetbrains.kotlin.ir.visitors.IrElementVisitor$DefaultImpls.visitBlock(IrElementVisitor.kt:122)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.visitBlock(ExpressionCodegen.kt:413)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.visitBlock(ExpressionCodegen.kt:138)
+	at org.jetbrains.kotlin.ir.expressions.IrBlock.accept(IrBlock.kt:18)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.visitFieldAccess(ExpressionCodegen.kt:878)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.visitFieldAccess(ExpressionCodegen.kt:138)
+	at org.jetbrains.kotlin.ir.visitors.IrElementVisitor$DefaultImpls.visitSetField(IrElementVisitor.kt:206)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.visitSetField(ExpressionCodegen.kt:908)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.visitSetField(ExpressionCodegen.kt:138)
+	at org.jetbrains.kotlin.ir.expressions.IrSetField.accept(IrSetField.kt:21)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.visitStatementContainer(ExpressionCodegen.kt:579)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.visitBlockBody(ExpressionCodegen.kt:584)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.visitBlockBody(ExpressionCodegen.kt:138)
+	at org.jetbrains.kotlin.ir.expressions.IrBlockBody.accept(IrBlockBody.kt:20)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.generate(ExpressionCodegen.kt:240)
+	at org.jetbrains.kotlin.backend.jvm.codegen.FunctionCodegen.doGenerate(FunctionCodegen.kt:123)
+	at org.jetbrains.kotlin.backend.jvm.codegen.FunctionCodegen.generate(FunctionCodegen.kt:44)
+	... 53 more
+Caused by: java.lang.IllegalStateException: Null argument in ExpressionCodegen for parameter VALUE_PARAMETER name:icon index:4 type:android.graphics.drawable.Drawable
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.generateConstructorArguments(ExpressionCodegen.kt:770)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.visitConstructorCall(ExpressionCodegen.kt:759)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.visitConstructorCall(ExpressionCodegen.kt:138)
+	at org.jetbrains.kotlin.ir.expressions.IrConstructorCall.accept(IrConstructorCall.kt:27)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.visitExpressionBody(ExpressionCodegen.kt:988)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.visitExpressionBody(ExpressionCodegen.kt:138)
+	at org.jetbrains.kotlin.ir.expressions.IrExpressionBody.accept(IrExpressionBody.kt:21)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.generate(ExpressionCodegen.kt:240)
+	at org.jetbrains.kotlin.backend.jvm.codegen.FunctionCodegen.doGenerate(FunctionCodegen.kt:123)
+	at org.jetbrains.kotlin.backend.jvm.codegen.FunctionCodegen.generate(FunctionCodegen.kt:44)
+	... 80 more
+
+

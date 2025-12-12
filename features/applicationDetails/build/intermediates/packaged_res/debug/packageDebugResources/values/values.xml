@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="apk_sum">Контрольная сумма APK</string>
+    <string name="app_info">Информация о приложении</string>
+    <string name="app_packagename">Имя пакета</string>
+    <string name="app_version">Версия</string>
+    <string name="open_app">Открыть приложение</string>
+</resources>

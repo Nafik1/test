@@ -1,0 +1,6 @@
+com.example.test_task.applicationDetails
+string apk_sum
+string app_info
+string app_packagename
+string app_version
+string open_app

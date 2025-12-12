@@ -1,0 +1,5 @@
+int string apk_sum 0x0
+int string app_info 0x0
+int string app_packagename 0x0
+int string app_version 0x0
+int string open_app 0x0

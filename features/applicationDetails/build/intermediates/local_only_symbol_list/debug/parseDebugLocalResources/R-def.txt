@@ -1,0 +1,7 @@
+R_DEF: Internal format may change without notice
+local
+string apk_sum
+string app_info
+string app_packagename
+string app_version
+string open_app
